@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Lisa Tersayang</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.2);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            color: #ff4b6e;
+            animation: heartbeat 1.2s infinite;
+            margin-bottom: 20px;
+        }
+
+        .text-box {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            line-height: 1.6;
+            min-height: 150px; /* Menjaga ruang agar container tidak berubah ukuran saat mengetik */
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .signature {
+            font-style: italic;
+            color: #ff4b6e;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-top: 15px;
+            opacity: 0;
+            animation: fadeInText 2s ease-in forwards;
+            animation-delay: 13s; /* Muncul setelah ketikan selesai */
+        }
+
+        /* Kelopak bunga berguguran */
+        .petal {
+            position: absolute;
+            background-color: #ff4b6e;
+            border-radius: 150% 0 150% 150%;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: fadeAnimation 10s linear infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.1); }
+            40% { transform: scale(1.05); }
+            60% { transform: scale(1.15); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeAnimation {
+            0% { transform: translate(0, -10px) rotate(0deg); opacity: 0.8; }
+            100% { transform: translate(100px, 100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            // Mengatur ukuran, posisi, dan kecepatan acak
+            const size = Math.random() * 15 + 10;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size}px`;
+            petal.style.left = `${Math.random() * 100}vw`;
+            petal.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            petal.style.backgroundColor = ['#ff4b6e', '#ff758f', '#ff8fa3', '#ffb3c1'][Math.floor(Math.random() * 4)];
+            
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 10000);
+        }
+        setInterval(createPetal, 300);
+    </script>
+
+    <div class="container">
+        <div class="heart-icon">❤️</div>
+        <div class="text-box" id="typing-text"></div>
+        <div class="signature">For kesayangan ku lisa</div>
+    </div>
+
+    <script>
+        const message = "Halo sayang, aku minta maaf yg buat kamu sedih dan marah seperti ini. Aku emang banyak kurangnya sayang dan aku sadar atas kesalahanku dan aku mau memperbaiki itu. Aku mau buat kamu tersenyum kembali seperti saat pertama kita ketemu. ✨";
+        let index = 0;
+        const speed = 60; // Kecepatan mengetik (milidetik per karakter)
+
+        function typeWriter() {
+            if (index < message.length) {
+                document.getElementById("typing-text").innerHTML += message.charAt(index);
+                index++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        // Jalankan efek mengetik saat halaman selesai dimuat
+        window.onload = typeWriter;
+    </script>
+</body>
+</html>
